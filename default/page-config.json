@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "domain": "taller-piloto.zoolandingpage.com.mx",
+  "pageId": "default",
+  "rootIds": [
+    "workshop"
+  ],
+  "seo": {
+    "title": "Rueda Libre · Mecánica ciclista",
+    "description": "Mantenimiento de bicicletas, ajuste de frenos y cambios, reparación de pinchazos y centrado de ruedas.",
+    "canonical": "/",
+    "robots": "noindex,nofollow"
+  }
+}
