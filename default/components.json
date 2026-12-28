@@ -1,0 +1,679 @@
+{
+  "version": 1,
+  "domain": "taller-piloto.zoolandingpage.com.mx",
+  "pageId": "default",
+  "components": [
+    {
+      "id": "brandMark",
+      "type": "media",
+      "config": {
+        "tag": "image",
+        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2056%2042%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d4410d%22%20stroke-width%3D%225%22%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2221%22%20r%3D%2217%22%2F%3E%3Cpath%20d%3D%22M1%2013h22M6%2021h27M1%2029h22%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+        "alt": "",
+        "styles": {
+          "display": "block",
+          "width": "clamp(2rem,5vw,3.4rem)"
+        }
+      }
+    },
+    {
+      "id": "brandName",
+      "type": "text",
+      "config": {
+        "tag": "span",
+        "styles": {
+          "margin": "0",
+          "color": "inherit",
+          "fontWeight": "900",
+          "fontSize": "clamp(1.1rem,3vw,1.7rem)",
+          "letterSpacing": "-.065em",
+          "fontStyle": "italic",
+          "whiteSpace": "nowrap"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,brandName"
+    },
+    {
+      "id": "brand",
+      "type": "container",
+      "config": {
+        "tag": "div",
+        "styles": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": ".4rem"
+        },
+        "components": [
+          "brandMark",
+          "brandName"
+        ]
+      }
+    },
+    {
+      "id": "servicesLink",
+      "type": "link",
+      "config": {
+        "href": "#servicios",
+        "styles": {
+          "display": "inline-flex",
+          "alignItems": "center",
+          "minHeight": "44px",
+          "fontWeight": "700",
+          "color": "inherit",
+          "textDecoration": "underline",
+          "textUnderlineOffset": "0.26em",
+          "textDecorationColor": "transparent"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,servicesLink"
+    },
+    {
+      "id": "contactLink",
+      "type": "link",
+      "config": {
+        "href": "#contacto",
+        "styles": {
+          "display": "inline-flex",
+          "alignItems": "center",
+          "minHeight": "44px",
+          "fontWeight": "700",
+          "color": "inherit",
+          "textDecoration": "underline",
+          "textUnderlineOffset": "0.26em",
+          "textDecorationColor": "transparent"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,contactLink"
+    },
+    {
+      "id": "navigation",
+      "type": "container",
+      "config": {
+        "tag": "nav",
+        "styles": {
+          "display": "flex",
+          "gap": "clamp(.8rem,3vw,2rem)",
+          "fontSize": "clamp(.88rem,1.5vw,1.06rem)"
+        },
+        "components": [
+          "servicesLink",
+          "contactLink"
+        ],
+        "ariaLabel": "Principal"
+      }
+    },
+    {
+      "id": "header",
+      "type": "container",
+      "config": {
+        "tag": "header",
+        "styles": {
+          "width": "min(89%, 78rem)",
+          "marginInline": "auto",
+          "display": "flex",
+          "alignItems": "center",
+          "justifyContent": "space-between",
+          "flexWrap": "wrap",
+          "gap": ".3rem",
+          "paddingBlock": "clamp(.9rem,2vw,1.3rem)",
+          "borderBottom": "1px solid #c5cac5"
+        },
+        "components": [
+          "brand",
+          "navigation"
+        ],
+        "id": "inicio"
+      }
+    },
+    {
+      "id": "specialty",
+      "type": "text",
+      "config": {
+        "tag": "p",
+        "styles": {
+          "margin": "0",
+          "color": "inherit",
+          "fontWeight": "750",
+          "display": "block",
+          "borderLeft": "1.65rem solid #ff6d35",
+          "paddingLeft": ".65rem",
+          "textTransform": "uppercase",
+          "fontSize": ".76rem",
+          "letterSpacing": ".14em",
+          "lineHeight": "1"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,specialty"
+    },
+    {
+      "id": "heroTitle",
+      "type": "text",
+      "config": {
+        "tag": "h1",
+        "styles": {
+          "margin": "0",
+          "color": "inherit",
+          "fontWeight": "800",
+          "lineHeight": "1",
+          "letterSpacing": "-.055em",
+          "textWrap": "balance",
+          "fontSize": "clamp(2.45rem,6.1vw + 1.2rem,5.4rem)",
+          "maxWidth": "100%",
+          "overflowWrap": "anywhere"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,heroTitle"
+    },
+    {
+      "id": "heroCopy",
+      "type": "text",
+      "config": {
+        "tag": "p",
+        "styles": {
+          "margin": "0",
+          "color": "#3d5057",
+          "fontWeight": "400",
+          "maxWidth": "41ch",
+          "fontSize": "clamp(1.05rem,1.4vw,1.2rem)",
+          "lineHeight": "1.55"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,heroCopy"
+    },
+    {
+      "id": "heroButton",
+      "type": "link",
+      "config": {
+        "href": "#contacto",
+        "styles": {
+          "display": "inline-flex",
+          "alignItems": "center",
+          "minHeight": "44px",
+          "fontWeight": "700",
+          "color": "#101d22",
+          "textDecoration": "none",
+          "textUnderlineOffset": "0.26em",
+          "textDecorationColor": "transparent",
+          "marginTop": ".45rem",
+          "padding": "1rem 2rem",
+          "backgroundColor": "#ff6d35",
+          "borderRadius": "2rem",
+          "maxWidth": "100%",
+          "boxSizing": "border-box",
+          "lineHeight": "1.35",
+          "overflowWrap": "anywhere"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,heroButton"
+    },
+    {
+      "id": "intro",
+      "type": "container",
+      "config": {
+        "tag": "div",
+        "styles": {
+          "flex": "1 1 21rem",
+          "minWidth": "0",
+          "display": "flex",
+          "flexDirection": "column",
+          "alignItems": "flex-start",
+          "gap": "1.4rem"
+        },
+        "components": [
+          "specialty",
+          "heroTitle",
+          "heroCopy",
+          "heroButton"
+        ]
+      }
+    },
+    {
+      "id": "heroArt",
+      "type": "media",
+      "config": {
+        "tag": "image",
+        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20760%20532%22%3E%3Crect%20width%3D%22760%22%20height%3D%22532%22%20fill%3D%22%2317353e%22%2F%3E%3Ccircle%20cx%3D%22524%22%20cy%3D%22183%22%20r%3D%22146%22%20fill%3D%22%23ff8050%22%2F%3E%3Cpath%20d%3D%22M0%20135%20180%2074%20286%20126%20367%20204%20508%20169%20590%20226%20730%20158%20760%20170V532H0Z%22%20fill%3D%22%23255261%22%2F%3E%3Cpath%20d%3D%22M0%20238%20153%20190%20309%20249%20441%20216%20553%20261%20760%20184V532H0Z%22%20fill%3D%22%231d4149%22%2F%3E%3Cpath%20d%3D%22M0%20318%20135%20264%20335%20296%20515%20285%20760%20242V532H0Z%22%20fill%3D%22%23112933%22%2F%3E%3Cpath%20d%3D%22M0%20435%20760%20422V532H0Z%22%20fill%3D%22%2339616a%22%2F%3E%3Cpath%20d%3D%22M48%20469%20451%20457M324%20495%20720%20474%22%20fill%3D%22none%22%20stroke%3D%22%23739096%22%20stroke-width%3D%222%22%2F%3E%3Cellipse%20cx%3D%22377%22%20cy%3D%22446%22%20rx%3D%22304%22%20ry%3D%228%22%20fill%3D%22%230b2229%22%2F%3E%3Cg%20transform%3D%22translate(189%20328)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22none%22%20stroke%3D%22%230c2029%22%20stroke-width%3D%2215%22%2F%3E%3Ccircle%20r%3D%22104%22%20fill%3D%22none%22%20stroke%3D%22%23e4e7d7%22%20stroke-width%3D%223%22%2F%3E%3Cg%20stroke%3D%22%23f8f7f1%22%20stroke-opacity%3D%22.64%22%20stroke-width%3D%221.6%22%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(0.0)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(12.9)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(25.7)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(38.6)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(51.4)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(64.3)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(77.1)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(90.0)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(102.9)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(115.7)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(128.6)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(141.4)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(154.3)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(167.1)%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%228%22%20fill%3D%22%23fb8153%22%20stroke%3D%22%23101e26%22%20stroke-width%3D%223%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(565%20328)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22none%22%20stroke%3D%22%230c2029%22%20stroke-width%3D%2215%22%2F%3E%3Ccircle%20r%3D%22104%22%20fill%3D%22none%22%20stroke%3D%22%23e4e7d7%22%20stroke-width%3D%223%22%2F%3E%3Cg%20stroke%3D%22%23f8f7f1%22%20stroke-opacity%3D%22.64%22%20stroke-width%3D%221.6%22%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(0.0)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(12.9)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(25.7)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(38.6)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(51.4)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(64.3)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(77.1)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(90.0)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(102.9)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(115.7)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(128.6)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(141.4)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(154.3)%22%2F%3E%3Cpath%20d%3D%22M0%20-104V104%22%20transform%3D%22rotate(167.1)%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%228%22%20fill%3D%22%23fb8153%22%20stroke%3D%22%23101e26%22%20stroke-width%3D%223%22%2F%3E%3C%2Fg%3E%3Cg%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M189%20328%20303%20182%20356%20337Z%22%20stroke%3D%22%23f1f1df%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M355%20338%20294%20158M304%20188H510L356%20338M493%20136%20565%20328%22%20stroke%3D%22%23f5f4df%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M433%20188H469M319%20232%20327%20255%22%20stroke%3D%22%23f9672c%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M297%20163%20285%20128M497%20147%20491%20128%20545%20119%22%20stroke%3D%22%23b9cecb%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M545%20119q49%202%2039%2037-5%2018-35%2019%22%20stroke%3D%22%236a331e%22%20stroke-width%3D%2213%22%2F%3E%3Cpath%20d%3D%22M234%20114q-4%2017%2030%2023l60-7q15-2%204-11Z%22%20fill%3D%22%23ff8656%22%20stroke%3D%22%23122731%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M189%20317%20356%20312M189%20339%20356%20364%22%20stroke%3D%22%23132329%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%22356%22%20cy%3D%22338%22%20r%3D%2225%22%20stroke%3D%22%23b5cecd%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M356%20338%20380%20390H408%22%20stroke%3D%22%23edebd7%22%20stroke-width%3D%227%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+        "alt": "Ilustración de una bicicleta de cuadro blanco ante montañas al atardecer",
+        "styles": {
+          "display": "block",
+          "width": "100%",
+          "height": "auto",
+          "borderRadius": "1.1rem"
+        }
+      }
+    },
+    {
+      "id": "cover",
+      "type": "container",
+      "config": {
+        "tag": "figure",
+        "styles": {
+          "flex": "1.5 1 26rem",
+          "minWidth": "0",
+          "margin": "0"
+        },
+        "components": [
+          "heroArt"
+        ]
+      }
+    },
+    {
+      "id": "hero",
+      "type": "container",
+      "config": {
+        "tag": "section",
+        "styles": {
+          "display": "flex",
+          "alignItems": "center",
+          "flexWrap": "wrap",
+          "gap": "clamp(2rem,4vw,4rem)",
+          "paddingBlock": "clamp(2.35rem,5vw,5rem)"
+        },
+        "components": [
+          "intro",
+          "cover"
+        ]
+      }
+    },
+    {
+      "id": "servicesHeading",
+      "type": "text",
+      "config": {
+        "tag": "h2",
+        "styles": {
+          "margin": "0",
+          "color": "inherit",
+          "fontWeight": "800",
+          "lineHeight": "1.08",
+          "letterSpacing": "-.055em",
+          "textWrap": "balance",
+          "fontSize": "clamp(2.05rem,3.6vw,3.1rem)"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,servicesHeading"
+    },
+    {
+      "id": "driveIcon",
+      "type": "media",
+      "config": {
+        "tag": "image",
+        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20stroke%3D%22%23c64011%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2217%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M24%203v4m0%2034v4M3%2024h4m34%200h4M9%209l3%203m24%2024%203%203M9%2039l3-3m24-24%203-3M24%2024l10%2010h10%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+        "alt": "",
+        "styles": {
+          "display": "block",
+          "width": "2.8rem"
+        }
+      }
+    },
+    {
+      "id": "driveTitle",
+      "type": "text",
+      "config": {
+        "tag": "h3",
+        "styles": {
+          "margin": "0",
+          "color": "inherit",
+          "fontWeight": "800",
+          "lineHeight": "1.08",
+          "letterSpacing": "-.035em",
+          "textWrap": "balance",
+          "fontSize": "1.55rem"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,driveTitle"
+    },
+    {
+      "id": "driveDescription",
+      "type": "text",
+      "config": {
+        "tag": "p",
+        "styles": {
+          "margin": "0",
+          "color": "#3d5057",
+          "fontWeight": "400",
+          "lineHeight": "1.55",
+          "maxWidth": "36ch"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,driveDescription"
+    },
+    {
+      "id": "drive",
+      "type": "container",
+      "config": {
+        "tag": "article",
+        "styles": {
+          "flex": "1 1 17rem",
+          "minWidth": "0",
+          "display": "grid",
+          "gap": ".85rem",
+          "alignContent": "start"
+        },
+        "components": [
+          "driveIcon",
+          "driveTitle",
+          "driveDescription"
+        ]
+      }
+    },
+    {
+      "id": "brakesIcon",
+      "type": "media",
+      "config": {
+        "tag": "image",
+        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20stroke%3D%22%23c64011%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2217%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M24%2019v-7m4%2015%206%204m-14-4-6%204M9%2035A19%2019%200%200%201%208%2014l6%204a12%2012%200%200%200%200%2012Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+        "alt": "",
+        "styles": {
+          "display": "block",
+          "width": "2.8rem"
+        }
+      }
+    },
+    {
+      "id": "brakesTitle",
+      "type": "text",
+      "config": {
+        "tag": "h3",
+        "styles": {
+          "margin": "0",
+          "color": "inherit",
+          "fontWeight": "800",
+          "lineHeight": "1.08",
+          "letterSpacing": "-.035em",
+          "textWrap": "balance",
+          "fontSize": "1.55rem"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,brakesTitle"
+    },
+    {
+      "id": "brakesDescription",
+      "type": "text",
+      "config": {
+        "tag": "p",
+        "styles": {
+          "margin": "0",
+          "color": "#3d5057",
+          "fontWeight": "400",
+          "lineHeight": "1.55",
+          "maxWidth": "36ch"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,brakesDescription"
+    },
+    {
+      "id": "brakes",
+      "type": "container",
+      "config": {
+        "tag": "article",
+        "styles": {
+          "flex": "1 1 17rem",
+          "minWidth": "0",
+          "display": "grid",
+          "gap": ".85rem",
+          "alignContent": "start"
+        },
+        "components": [
+          "brakesIcon",
+          "brakesTitle",
+          "brakesDescription"
+        ]
+      }
+    },
+    {
+      "id": "wheelsIcon",
+      "type": "media",
+      "config": {
+        "tag": "image",
+        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20stroke%3D%22%23c64011%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2220%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2215%22%2F%3E%3Cpath%20d%3D%22M24%209v30M9%2024h30M13.5%2013.5l21%2021m-21%200%2021-21%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+        "alt": "",
+        "styles": {
+          "display": "block",
+          "width": "2.8rem"
+        }
+      }
+    },
+    {
+      "id": "wheelsTitle",
+      "type": "text",
+      "config": {
+        "tag": "h3",
+        "styles": {
+          "margin": "0",
+          "color": "inherit",
+          "fontWeight": "800",
+          "lineHeight": "1.08",
+          "letterSpacing": "-.035em",
+          "textWrap": "balance",
+          "fontSize": "1.55rem"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,wheelsTitle"
+    },
+    {
+      "id": "wheelsDescription",
+      "type": "text",
+      "config": {
+        "tag": "p",
+        "styles": {
+          "margin": "0",
+          "color": "#3d5057",
+          "fontWeight": "400",
+          "lineHeight": "1.55",
+          "maxWidth": "36ch"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,wheelsDescription"
+    },
+    {
+      "id": "wheels",
+      "type": "container",
+      "config": {
+        "tag": "article",
+        "styles": {
+          "flex": "1 1 17rem",
+          "minWidth": "0",
+          "display": "grid",
+          "gap": ".85rem",
+          "alignContent": "start"
+        },
+        "components": [
+          "wheelsIcon",
+          "wheelsTitle",
+          "wheelsDescription"
+        ]
+      }
+    },
+    {
+      "id": "serviceList",
+      "type": "container",
+      "config": {
+        "tag": "div",
+        "styles": {
+          "display": "flex",
+          "flexWrap": "wrap",
+          "gap": "clamp(1.9rem,4vw,4rem)",
+          "marginTop": "2rem"
+        },
+        "components": [
+          "drive",
+          "brakes",
+          "wheels"
+        ]
+      }
+    },
+    {
+      "id": "services",
+      "type": "container",
+      "config": {
+        "tag": "section",
+        "styles": {
+          "borderTop": "1px solid #c5cac5",
+          "paddingBlock": "clamp(2.4rem,4vw,4rem)"
+        },
+        "components": [
+          "servicesHeading",
+          "serviceList"
+        ],
+        "id": "servicios"
+      }
+    },
+    {
+      "id": "content",
+      "type": "container",
+      "config": {
+        "tag": "main",
+        "styles": {
+          "width": "min(89%, 78rem)",
+          "marginInline": "auto"
+        },
+        "components": [
+          "hero",
+          "services"
+        ]
+      }
+    },
+    {
+      "id": "contactEyebrow",
+      "type": "text",
+      "config": {
+        "tag": "p",
+        "styles": {
+          "margin": "0",
+          "color": "inherit",
+          "fontWeight": "750",
+          "display": "block",
+          "borderLeft": "1.65rem solid #ff6d35",
+          "paddingLeft": ".65rem",
+          "textTransform": "uppercase",
+          "fontSize": ".76rem",
+          "letterSpacing": ".14em",
+          "lineHeight": "1"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,contactEyebrow"
+    },
+    {
+      "id": "contactHeadingText",
+      "type": "text",
+      "config": {
+        "tag": "h2",
+        "styles": {
+          "margin": "0",
+          "color": "inherit",
+          "fontWeight": "800",
+          "lineHeight": "1.08",
+          "letterSpacing": "-.055em",
+          "textWrap": "balance",
+          "fontSize": "clamp(2.05rem,3.6vw,3.1rem)"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,contactHeadingText"
+    },
+    {
+      "id": "contactHeading",
+      "type": "container",
+      "config": {
+        "tag": "div",
+        "styles": {
+          "display": "grid",
+          "gap": ".85rem"
+        },
+        "components": [
+          "contactEyebrow",
+          "contactHeadingText"
+        ]
+      }
+    },
+    {
+      "id": "contactDetails",
+      "type": "text",
+      "config": {
+        "tag": "p",
+        "styles": {
+          "margin": "0",
+          "color": "inherit",
+          "fontWeight": "400",
+          "maxWidth": "38ch",
+          "lineHeight": "1.55"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,contactDetails"
+    },
+    {
+      "id": "goTop",
+      "type": "link",
+      "config": {
+        "href": "#inicio",
+        "styles": {
+          "display": "inline-flex",
+          "alignItems": "center",
+          "minHeight": "44px",
+          "fontWeight": "700",
+          "color": "inherit",
+          "textDecoration": "underline",
+          "textUnderlineOffset": "0.26em",
+          "textDecorationColor": "#ff6d35"
+        }
+      },
+      "valueInstructions": "set:config.text,i18n,goTop"
+    },
+    {
+      "id": "contactBody",
+      "type": "container",
+      "config": {
+        "tag": "div",
+        "styles": {
+          "width": "min(89%, 78rem)",
+          "marginInline": "auto",
+          "display": "flex",
+          "alignItems": "center",
+          "justifyContent": "space-between",
+          "flexWrap": "wrap",
+          "gap": "1.5rem"
+        },
+        "components": [
+          "contactHeading",
+          "contactDetails",
+          "goTop"
+        ]
+      }
+    },
+    {
+      "id": "footer",
+      "type": "container",
+      "config": {
+        "tag": "footer",
+        "styles": {
+          "backgroundColor": "#11232b",
+          "color": "#f8f7f1",
+          "paddingBlock": "clamp(2.5rem,4vw,3.6rem)"
+        },
+        "components": [
+          "contactBody"
+        ],
+        "id": "contacto"
+      }
+    },
+    {
+      "id": "workshop",
+      "type": "container",
+      "config": {
+        "tag": "div",
+        "styles": {
+          "backgroundColor": "#f8f7f1",
+          "color": "#11232b",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "1rem",
+          "lineHeight": "1.55",
+          "overflowWrap": "anywhere"
+        },
+        "components": [
+          "header",
+          "content",
+          "footer"
+        ]
+      }
+    }
+  ]
+}

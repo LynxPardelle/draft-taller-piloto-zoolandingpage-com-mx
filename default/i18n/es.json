@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "domain": "taller-piloto.zoolandingpage.com.mx",
+  "pageId": "default",
+  "lang": "es",
+  "dictionary": {
+    "brandName": "Rueda Libre",
+    "servicesLink": "Servicios",
+    "contactLink": "Contacto",
+    "specialty": "Mecánica ciclista",
+    "heroTitle": "Taller de bicicletas",
+    "heroCopy": "¿La cadena salta al pedalear o los frenos rozan la rueda? Revisamos tu bici contigo para encontrar la causa.",
+    "heroButton": "Contactar",
+    "servicesHeading": "Servicios del taller",
+    "driveTitle": "Transmisión",
+    "driveDescription": "Limpiamos la cadena y ajustamos los cambios para que cada marcha entre con suavidad.",
+    "brakesTitle": "Frenos",
+    "brakesDescription": "Comprobamos el desgaste de las pastillas y regulamos el recorrido de las manetas.",
+    "wheelsTitle": "Ruedas",
+    "wheelsDescription": "Reparamos pinchazos, centramos las ruedas y revisamos la tensión de los radios.",
+    "contactEyebrow": "Contacto",
+    "contactHeadingText": "Hablemos de tu bici",
+    "contactDetails": "Trae tu bicicleta al taller. Cuéntanos qué has notado, desde cuándo y en qué momento del recorrido sucede.",
+    "goTop": "Volver arriba ↑"
+  }
+}

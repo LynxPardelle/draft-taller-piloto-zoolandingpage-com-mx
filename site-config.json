@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "domain": "taller-piloto.zoolandingpage.com.mx",
+  "defaultPageId": "default",
+  "routes": [
+    {
+      "path": "/",
+      "pageId": "default",
+      "language": "es"
+    }
+  ],
+  "site": {
+    "appIdentity": {
+      "identifier": "rueda-libre",
+      "name": "Rueda Libre"
+    },
+    "theme": {
+      "defaultMode": "light",
+      "palettes": {
+        "light": {
+          "bgColor": "#f8f7f1",
+          "textColor": "#11232b",
+          "titleColor": "#11232b",
+          "linkColor": "#11232b",
+          "accentColor": "#ff6d35",
+          "secondaryBgColor": "#11232b",
+          "secondaryTextColor": "#f8f7f1",
+          "secondaryTitleColor": "#f8f7f1",
+          "secondaryLinkColor": "#f8f7f1",
+          "secondaryAccentColor": "#ff6d35",
+          "successColor": "#146338",
+          "onSuccessColor": "#ffffff",
+          "errorColor": "#a2251b",
+          "onErrorColor": "#ffffff",
+          "warningColor": "#fbb92d",
+          "onWarningColor": "#11232b",
+          "infoColor": "#1a5466",
+          "onInfoColor": "#ffffff"
+        },
+        "dark": {
+          "bgColor": "#f8f7f1",
+          "textColor": "#11232b",
+          "titleColor": "#11232b",
+          "linkColor": "#11232b",
+          "accentColor": "#ff6d35",
+          "secondaryBgColor": "#11232b",
+          "secondaryTextColor": "#f8f7f1",
+          "secondaryTitleColor": "#f8f7f1",
+          "secondaryLinkColor": "#f8f7f1",
+          "secondaryAccentColor": "#ff6d35",
+          "successColor": "#146338",
+          "onSuccessColor": "#ffffff",
+          "errorColor": "#a2251b",
+          "onErrorColor": "#ffffff",
+          "warningColor": "#fbb92d",
+          "onWarningColor": "#11232b",
+          "infoColor": "#1a5466",
+          "onInfoColor": "#ffffff"
+        }
+      }
+    },
+    "i18n": {
+      "defaultLanguage": "es",
+      "supportedLanguages": [
+        "es"
+      ]
+    },
+    "seo": {
+      "siteName": "Rueda Libre",
+      "title": "Rueda Libre · Mecánica ciclista",
+      "description": "Mantenimiento de bicicletas, ajuste de frenos y cambios, reparación de pinchazos y centrado de ruedas."
+    }
+  },
+  "sitemap": {
+    "excludePaths": [
+      "/"
+    ]
+  }
+}
