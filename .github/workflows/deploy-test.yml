@@ -316,6 +316,159 @@ jobs:
           }
           test "$target_sha" = "$GITHUB_SHA"
 
+      - name: Reserve approved workshop test deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=commonjs <<'RESERVE_WORKSHOP_TEST'
+          'use strict';
+          process.exitCode = 1;
+          (async function reserve(origin) {
+            const { createHash } = require('node:crypto');
+            const { readFileSync, lstatSync, readdirSync } = require('node:fs');
+            const { join } = require('node:path');
+            const env = process.env;
+            const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
+            const check = (ok) => {
+              if (!ok) throw new Error();
+            };
+            const repository = 'LynxPardelle/draft-taller-piloto-zoolandingpage-com-mx';
+            const domain = 'taller-piloto.zoolandingpage.com.mx';
+            const runId = env.GITHUB_RUN_ID;
+            const runAttempt = env.GITHUB_RUN_ATTEMPT;
+            const sha = env.GITHUB_SHA;
+            const artifactId = env.EXPECTED_ARTIFACT_ID;
+            const versionId = env.EXPECTED_VERSION_ID;
+            check(
+              env.GITHUB_REPOSITORY === repository &&
+                env.GITHUB_REPOSITORY_ID === '1515606102' &&
+                env.GITHUB_REF === 'refs/heads/test' &&
+                env.GITHUB_WORKFLOW_REF === repository + '/.github/workflows/deploy-test.yml@refs/heads/test' &&
+                env.GITHUB_WORKFLOW_SHA === sha &&
+                ['push', 'workflow_dispatch'].includes(env.GITHUB_EVENT_NAME) &&
+                env.TARGET_BRANCH === 'test' &&
+                env.EXPECTED_ENVIRONMENT === 'test' &&
+                env.EXPECTED_DOMAIN === domain &&
+                /^[1-9][0-9]{0,19}$/.test(runId) &&
+                /^[1-9][0-9]{0,9}$/.test(runAttempt) &&
+                /^[1-9][0-9]{0,19}$/.test(artifactId) &&
+                /^[0-9a-f]{40}$/.test(sha) &&
+                !/^0+$/.test(sha) &&
+                env.EXPECTED_ARTIFACT_NAME === 'draft-plan-test-' + runId + '-' + runAttempt + '-' + sha &&
+                versionId === 'test-' + sha + '-' + runId + '-' + runAttempt,
+            );
+
+            function coordinates() {
+              const dir = join(env.RUNNER_TEMP, 'draft-deployment-artifact');
+              check(lstatSync(dir).isDirectory() && readdirSync(dir).length === 2);
+              const file = (name) => {
+                const path = join(dir, name);
+                check(lstatSync(path).isFile());
+                return readFileSync(path);
+              };
+              const plan = file('deployment-plan.json');
+              const manifest = file('deployment-plan.sha256');
+              const planSha256 = hash(plan);
+              const manifestSha256 = hash(manifest);
+              check(manifest.equals(Buffer.from(planSha256 + '  deployment-plan.json\n')));
+              check(manifestSha256 === env.EXPECTED_MANIFEST_SHA256);
+              const parsed = JSON.parse(plan.toString('utf8'));
+              check(
+                parsed.targetSha === sha &&
+                  parsed.versionId === versionId &&
+                  parsed.environment === 'test' &&
+                  parsed.domain === domain &&
+                  parsed.schemaVersion === 1 &&
+                  JSON.stringify(parsed.actions) === '["upsertDraft","publishDraft"]',
+              );
+              return { runId, runAttempt, sha, artifactId, versionId, planSha256, manifestSha256 };
+            }
+
+            async function exchange(url, token, limit, body) {
+              check(typeof token === 'string' && token.length > 0 && token.length <= 16384 && !/\s/.test(token));
+              const response = await fetch(url, {
+                method: body ? 'POST' : 'GET',
+                headers: {
+                  Authorization: 'Bearer ' + token,
+                  Accept: 'application/json',
+                  ...(body && { 'Content-Type': 'application/json' }),
+                },
+                body,
+                redirect: 'error',
+                credentials: 'omit',
+                signal: AbortSignal.timeout(15000),
+              });
+              check(response.status === 200 && !response.redirected);
+              check(response.headers.get('content-type')?.split(';')[0].trim().toLowerCase() === 'application/json');
+              let size = 0;
+              const chunks = [];
+              for await (const chunk of response.body) {
+                size += chunk.length;
+                check(size <= limit);
+                chunks.push(chunk);
+              }
+              const raw = Buffer.concat(chunks).toString('utf8').trim();
+              const parsed = JSON.parse(raw);
+              // The reserve endpoint returns compact JSON. Refuse duplicate keys
+              // while accepting any member order.
+              if (body) check(JSON.stringify(parsed) === raw);
+              return parsed;
+            }
+
+            const request = coordinates();
+            const issuer = new URL(env.ACTIONS_ID_TOKEN_REQUEST_URL);
+            check(
+              issuer.protocol === 'https:' &&
+                issuer.hostname.endsWith('.actions.githubusercontent.com') &&
+                !issuer.port &&
+                !issuer.username &&
+                !issuer.password &&
+                !issuer.hash &&
+                !issuer.searchParams.has('audience'),
+            );
+            issuer.searchParams.set('audience', 'urn:zooberiah:workshop:test:reserve:v1');
+            const { value } = await exchange(issuer, env.ACTIONS_ID_TOKEN_REQUEST_TOKEN, 32768);
+            check(typeof value === 'string' && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value));
+            const answer = await exchange(origin + '/v1/workflows/test/reserve', value, 1024, JSON.stringify(request));
+            const expected = { state: 'reserved', ...request };
+            check(
+              answer &&
+                Object.keys(answer).length === Object.keys(expected).length &&
+                Object.entries(expected).every(([key, val]) => Object.hasOwn(answer, key) && answer[key] === val),
+            );
+            check(JSON.stringify(coordinates()) === JSON.stringify(request));
+          })("https://hdl6xl2lbj.execute-api.us-east-1.amazonaws.com").then(() => {
+            process.exitCode = 0;
+          }).catch(() => {
+            process.stderr.write('Testing authorization unavailable.\n');
+          });
+          RESERVE_WORKSHOP_TEST
+
+      - name: Recheck current target tip after decision reservation
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          response_file="$(mktemp)"
+          trap 'rm -f "$response_file"' EXIT
+          if ! http_code="$(curl --silent \
+            --output "$response_file" \
+            --write-out '%{http_code}' \
+            --header 'Accept: application/vnd.github+json' \
+            --header "Authorization: Bearer $GITHUB_TOKEN" \
+            --header 'X-GitHub-Api-Version: 2026-03-10' \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/branches/$TARGET_BRANCH")"; then
+            echo "Target tip verification failed."
+            exit 1
+          fi
+          [[ "$http_code" == 2?? ]] || { echo "Target tip verification failed."; exit 1; }
+          target_sha="$(jq -er '.commit.sha | select(test("^[a-f0-9]{40}$"))' "$response_file" 2>/dev/null)" || {
+            echo "Target tip verification failed."
+            exit 1
+          }
+          test "$target_sha" = "$GITHUB_SHA"
+
       - uses: aws-actions/configure-aws-credentials@d979d5b3a71173a29b74b5b88418bfda9437d885 # v6.1.1
         with:
           role-to-assume: ${{ env.EXPECTED_ROLE_ARN }}
